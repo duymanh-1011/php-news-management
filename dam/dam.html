@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điện Thoại Hay - Giá Rẻ Nhất Việt Nam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ee2a24;
+            --darkred: #c81f1a;
+            --orange: #ff6b00;
+            --yellow: #ffeb3b;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Roboto',sans-serif;background:#f5f5f5;color:#333;}
+        img{max-width:100%;display:block;}
+        a{text-decoration:none;color:inherit;}
+        .container{max-width:1380px;margin:0 auto;padding:0 15px;}
+
+        /* Topbar */
+        .topbar{background:var(--darkred);color:#fff;font-size:13px;padding:7px 0;text-align:center;}
+        .topbar span{margin:0 20px;}
+        .topbar i{color:var(--yellow);margin-right:6px;}
+
+        /* Header */
+        header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);position:sticky;top:0;z-index:999;}
+        .header-top{background:var(--red);color:#fff;padding:8px 0;font-size:14px;}
+        .header-top .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+        .header-main{padding:15px 0;display:flex;align-items:center;flex-wrap:wrap;gap:20px;}
+        .logo img{height:60px;}
+        .search-box{flex:1;max-width:650px;position:relative;}
+        .search-box input{width:100%;padding:14px 60px 14px 20px;border:3px solid var(--red);border-radius:30px;font-size:16px;outline:none;}
+        .search-box button{position:absolute;right:4px;top:4px;background:var(--orange);color:#fff;border:none;width:52px;height:48px;border-radius:25px;cursor:pointer;font-size:20px;}
+        .header-right{display:flex;gap:25px;align-items:center;font-size:22px;}
+        .header-right a{position:relative;color:#333;}
+        .cart-count{position:absolute;top:-10px;right:-10px;background:yellow;color:red;font-weight:900;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+        /* Menu chính */
+        .main-menu{background:var(--red);}
+        .main-menu ul{display:flex;justify-content:center;list-style:none;flex-wrap:wrap;}
+        .main-menu li{position:relative;}
+        .main-menu a{display:block;padding:16px 24px;color:#fff;font-weight:900;font-size:14.5px;text-transform:uppercase;}
+        .main-menu a:hover{background:rgba(255,255,255,.15);}
+
+        /* Slider lớn */
+        .main-slider .swiper-slide img{width:100%;height:auto;}
+        .main-slider{margin-bottom:30px;}
+
+        /* Flash Sale Banner */
+        .flash-sale{background:#fff;padding:20px 0;border-bottom:3px solid var(--red);margin-bottom:30px;}
+        .flash-sale .container{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;}
+        .flash-sale img{height:90px;}
+        .flash-text{font-size:38px;font-weight:900;color:var(--red);text-transform:uppercase;}
+        .countdown{font-size:28px;color:#fff;background:var(--darkred);padding:10px 20px;border-radius:10px;}
+
+        /* Sản phẩm HOT */
+        .section{padding:40px 0;background:#fff;margin-bottom:20px;}
+        .section-title{text-align:center;font-size:36px;color:var(--red);font-weight:900;margin-bottom:40px;position:relative;}
+        .section-title:after{content:'';width:120px;height:6px;background:var(--red);position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);}
+        .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+        .product{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:.3s;position:relative;}
+        .product:hover{transform:translateY(-12px);box-shadow:0 20px 40px rgba(0,0,0,.15);}
+        .tag-sale{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;z-index:2;}
+        .tag-hot{background:#ff5722;}
+        .sold-count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;padding:5px 10px;border-radius:15px;font-size:11px;}
+        .product img{height:230px;object-fit:contain;background:#fafafa;padding:15px;}
+        .product-info{padding:15px;text-align:center;}
+        .product-name{font-size:15px;font-weight:500;height:50px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:10px;}
+        .price-new{color:var(--red);font-size:23px;font-weight:900;}
+        .price-old{color:#999;text-decoration:line-through;font-size:14px;margin-left:8px;}
+        .gift{color:#d81b60;font-size:13px;margin:8px 0;font-weight:500;}
+        .btn-buy{background:var(--red);color:#fff;padding:12px 25px;border-radius:30px;font-weight:900;display:block;margin:10px auto;width:90%;transition:.3s;}
+        .btn-buy:hover{background:#c81f1a;}
+
+        /* Hotline cố định */
+        .hotline-float{position:fixed;bottom:20px;right:20px;background:var(--red);color:#fff;padding:16px 24px;border-radius:50px;box-shadow:0 8px 25px rgba(238,42,36,.6);z-index:997;font-size:17px;font-weight:900;animation:pulse 2s infinite;cursor:pointer;}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+        /* Footer */
+        footer{background:#111;color:#aaa;padding:60px 0 30px;}
+        .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:50px;}
+        .footer-col h3{color:var(--red);font-size:19px;margin-bottom:25px;font-weight:900;}
+        .footer-col ul li{margin-bottom:12px;}
+        .footer-col a:hover{color:var(--red);}
+        .hotline-footer{background:var(--red);color:#fff;text-align:center;padding:25px;font-size:24px;font-weight:900;}
+        .copyright{text-align:center;padding:20px;background:#000;color:#666;font-size:14px;}
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <span><i class="fas fa-truck"></i> Miễn phí vận chuyển toàn quốc</span>
+        <span><i class="fas fa-shield-alt"></i> Hàng chính hãng 100%</span>
+        <span><i class="fas fa-sync"></i> Đổi trả dễ dàng 30 ngày</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div><i class="fas fa-map-marker-alt"></i> Hệ thống 68 cửa hàng toàn quốc</div>
+                <div>Hotline mua hàng: <strong>0918.208.208</strong></div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="logo">
+                <img src="https://dienthoaihay.vn/upload/images/logo-dienthoaihay.png" alt="Điện Thoại Hay">
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm iPhone 16, Xiaomi 14T, Galaxy S24, Redmi Note 14...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-right">
+                <a href="tel:0918208208"><i class="fas fa-phone-alt"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i><span class="cart-count">12</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu -->
+    <nav class="main-menu">
+        <ul>
+            <li><a href="#">IPHONE</a></li>
+            <li><a href="#">XIAOMI</a></li>
+            <li><a href="#">SAMSUNG</a></li>
+            <li><a href="#">REALME</a></li>
+            <li><a href="#">OPPO</a></li>
+            <li><a href="#">VIVO</a></li>
+            <li><a href="#">ONEPLUS</a></li>
+            <li><a href="#">PHỤ KIỆN</a></li>
+            <li><a href="#">TIN TỨC</a></li>
+        </ul>
+    </nav>
+
+    <!-- Slider chính -->
+    <div class="main-slider">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class
+
+="swiper-slide"><img src="https://dienthoaihay.vn/upload/banner/2025/12/iphone-16-pro-max-banner.jpg" alt=""></div>
+                <div class="swiper-slide"><img src="https://dienthoaihay.vn/upload/banner/2025/12/xiaomi-14t-pro-banner.jpg" alt=""></div>
+                <div class="swiper-slide"><img src="https://dienthoaihay.vn/upload/banner/2025/12/redmi-note-14-banner.jpg" alt=""></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <!-- Flash Sale -->
+    <div class="flash-sale">
+        <div class="container">
+            <img src="https://dienthoaihay.vn/images/flash-sale.png" alt="Flash Sale">
+            <div class="flash-text">ÔI RẺ QUÁ!</div>
+            <div class="countdown">Kết thúc trong <strong>03:25:18</strong></div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm HOT -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">SIÊU PHẨM GIÁ SỐC - RẺ NHẤT VIỆT NAM</h2>
+            <div class="product-grid">
+                <!-- Sản phẩm mẫu - copy 20 cái để giống thật -->
+                <div class="product">
+                    <span class="tag-sale tag-hot">HOT</span>
+                    <span class="sold-count">Đã bán 156</span>
+                    <img src="https://dienthoaihay.vn/images/product/iphone-16-pro-max-vang.jpg" alt="">
+                    <div class="product-info">
+                        <h3 class="product-name">iPhone 16 Pro Max 256GB Chính hãng (VN/A)</h3>
+                        <div style="margin:10px 0;">
+                            <span class="price-new">28.990.000đ</span>
+                            <span class="price-old">34.990.000đ</span>
+                        </div>
+                        <div class="gift">⚡ Tặng sạc 35W + Ốp lưng + Cường lực Full màn</div>
+                        <a href="#" class="btn-buy">MUA NGAY</a>
+                    </div>
+                </div>
+                <!-- Lặp lại 15-20 sản phẩm nữa... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotline nổi -->
+    <div class="hotline-float">
+        <i class="fas fa-phone-volume"></i> 0918.208.208
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <ul><li><a href="#">Giới thiệu Điện Thoại Hay</a></li><li><a href="#">Tuyển dụng</a></li><li><a href="#">Hệ thống 68 cửa hàng</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                <ul><li><a href="#">Hướng dẫn mua hàng</a></li><li><a href="#">Chính sách bảo hành</a></li><li><a href="#">Chính sách đổi trả</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3>THANH TOÁN</h3>
+                <p>Chấp nhận tất cả thẻ, Momo, ZaloPay, chuyển khoản, trả góp 0%</p>
+            </div>
+            <div class="footer-col">
+                <h3>LIÊN HỆ</h3>
+                <p>Hotline: <strong>0918.208.208</strong><br>Email: hotro@dienthoaihay.vn</p>
+            </div>
+        </div>
+        <div class="hotline-footer">
+            <i class="fas fa-phone-volume"></i> TỔNG ĐÀI HỖ TRỢ MIỄN PHÍ: 0918.208.208 - 0918.208.209
+        </div>
+        <div class="copyright">
+            © 2025 DienThoaiHay.vn - Giá rẻ nhất Việt Nam. Đã đăng ký Bộ Công Thương.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        new Swiper('.swiper', {
+            loop: true,
+            autoplay: { delay: 4000 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+        });
+    </script>
+</body>
+</html>
